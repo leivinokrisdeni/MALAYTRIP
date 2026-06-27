@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malaysia Family Trip 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f5f3ef;color:#1c1c1c;min-height:100vh}
+a{color:inherit;text-decoration:none}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0f3d2e 0%,#1a5c3a 50%,#0c3347 100%);color:#fff;padding:28px 20px 24px;text-align:center}
+.hero-flag{font-size:32px;margin-bottom:8px}
+.hero h1{font-size:22px;font-weight:700;letter-spacing:-.3px}
+.hero-sub{font-size:13px;opacity:.75;margin-top:4px}
+.hero-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero-pill{font-size:11px;background:rgba(255,255,255,.14);padding:4px 11px;border-radius:20px;backdrop-filter:blur(4px)}
+
+/* TABS */
+.tabs-wrap{background:#fff;border-bottom:1px solid #e4e1db;position:sticky;top:0;z-index:20;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tabs{display:flex;overflow-x:auto;padding:0 8px;gap:2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:12px 13px;font-size:12px;font-weight:500;color:#8a8580;cursor:pointer;border-bottom:2.5px solid transparent;transition:all .15s;white-space:nowrap;user-select:none}
+.tab.active{color:#1a5c3a;border-bottom-color:#1a5c3a}
+.tab:hover:not(.active){color:#3a3732;background:#f9f8f6}
+
+/* OVERVIEW */
+.overview{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.day-card{background:#fff;border-radius:14px;padding:16px;cursor:pointer;border:1px solid #e6e3dd;transition:transform .12s,box-shadow .12s}
+.day-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.dc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.dc-left .dc-num{font-size:17px;font-weight:700;color:#1c1c1c}
+.dc-left .dc-date{font-size:11px;color:#9a9690;margin-top:1px}
+.dc-arrow{color:#c5c1bb;font-size:20px;line-height:1}
+.cpill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px}
+.cpill-kl{background:#dbeafe;color:#1e40af}
+.cpill-penang{background:#d1fae5;color:#065f46}
+.cpill-genting{background:#ede9fe;color:#5b21b6}
+.cpill-malacca{background:#ffedd5;color:#9a3412}
+.cpill-transit{background:#f1f0ed;color:#52504c}
+.cpill-arrival{background:#fef9c3;color:#713f12}
+.dc-title{font-size:14px;font-weight:600;margin:6px 0 4px}
+.dc-hotel{font-size:11px;color:#9a9690;display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.dc-hotel svg{opacity:.6}
+.dc-tags{display:flex;flex-wrap:wrap;gap:4px}
+.dc-tag{font-size:11px;background:#f5f3ef;color:#6b6865;padding:2px 7px;border-radius:6px}
+
+/* DETAIL */
+.detail{display:none;padding-bottom:48px}
+.back{display:flex;align-items:center;gap:7px;padding:12px 16px;font-size:13px;font-weight:500;color:#1a5c3a;cursor:pointer;background:#fff;border-bottom:1px solid #e6e3dd;position:sticky;top:45px;z-index:10}
+.back svg{flex-shrink:0}
+.d-hero{background:#fff;padding:16px 16px 12px;border-bottom:1px solid #e6e3dd}
+.d-hero-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.d-hero-title{font-size:20px;font-weight:700}
+.d-hotel-row{display:flex;align-items:center;gap:5px;font-size:12px;color:#7a7874}
+
+/* SECTIONS */
+.section{background:#fff;margin-top:8px;padding:16px}
+.s-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.s-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.dot-morning{background:#f59e0b}
+.dot-lunch{background:#ef4444}
+.dot-afternoon{background:#3b82f6}
+.dot-evening{background:#8b5cf6}
+.dot-travel{background:#10b981}
+.s-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#52504c}
+.s-rule{font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;margin-left:auto}
+.rule-meet{background:#dbeafe;color:#1e40af}
+.rule-move{background:#d1fae5;color:#065f46}
+.items{display:flex;flex-direction:column;gap:12px}
+.item{display:flex;gap:10px;align-items:flex-start}
+.item-emoji{font-size:20px;flex-shrink:0;width:28px;text-align:center;margin-top:1px}
+.item-body{flex:1;min-width:0}
+.item-name{font-size:14px;font-weight:500;color:#1c1c1c;line-height:1.35}
+.item-note{font-size:12px;color:#7a7874;margin-top:2px;line-height:1.4}
+.map-link{display:inline-flex;align-items:center;gap:5px;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:20px;padding:4px 11px;font-size:12px;font-weight:500;margin-top:6px;transition:background .12s;cursor:pointer}
+.map-link:hover{background:#dcfce7}
+.map-link svg{width:12px;height:12px;flex-shrink:0}
+.warn{background:#fff7ed;border-left:3px solid #f97316;border-radius:0 8px 8px 0;padding:8px 12px;font-size:12px;color:#9a3412;margin-top:6px}
+
+/* FOOTER */
+.footer{text-align:center;padding:24px 16px;font-size:11px;color:#b0ada8}
+
+/* HOTEL MAP LINK */
+.hotel-link{color:#1a5c3a;text-decoration:none;font-weight:500;display:inline-flex;align-items:center;gap:3px}
+.hotel-link:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-flag">🇲🇾</div>
+  <h1>Malaysia Family Trip 2026</h1>
+  <div class="hero-sub">28 Jun – 6 Jul · KL · Penang · Genting · Malacca</div>
+  <div class="hero-pills">
+    <span class="hero-pill">👨‍👩‍👧‍👦 11 Pax</span>
+    <span class="hero-pill">👴👵 Grandparents</span>
+    <span class="hero-pill">👧👦 4 Kids</span>
+    <span class="hero-pill">9 Days</span>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<div id="overview" class="overview"></div>
+<div id="detail" class="detail">
+  <div class="back" onclick="showOverview()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    All Days
+  </div>
+  <div id="detail-content"></div>
+</div>
+
+<div class="footer" id="footer">Tap any place to open in Google Maps · Made for the family 🌴</div>
+
+<script>
+const M = "https://www.google.com/maps/search/?api=1&query=";
+
+const days = [
+  {
+    label:"D0", date:"28 Jun · Sun", title:"Arrival in KL",
+    cityTag:"Arrival", cityClass:"arrival",
+    hotel:"Agile Bukit Bintang TRX Pavilion",
+    hotelMap:M+"Agile+Bukit+Bintang+TRX+Pavilion+Kuala+Lumpur",
+    highlights:["KLM KL-810","Departs 19:30","Arrives 22:40"],
+    sections:[
+      {title:"Flight",dot:"travel",rule:null,items:[
+        {e:"✈️",name:"KLM KL-810 — Jakarta (CGK) → Kuala Lumpur (KUL)",note:"Departs 19:30 · Arrives 22:40 · Terminal KLIA1",map:null},
+      ]},
+      {title:"On Arrival",dot:"evening",rule:null,items:[
+        {e:"🏨",name:"Check in & rest",note:"Nothing planned tonight — long flight, everyone rest",map:null},
+        {e:"🏩",name:"Agile Bukit Bintang TRX Pavilion",note:"Your hotel for the first 2 nights",map:M+"Agile+Bukit+Bintang+TRX+Pavilion+Kuala+Lumpur"},
+      ]}
+    ]
+  },
+  {
+    label:"D1", date:"29 Jun · Mon", title:"KL City Explore",
+    cityTag:"KL", cityClass:"kl",
+    hotel:"Agile Bukit Bintang TRX Pavilion",
+    hotelMap:M+"Agile+Bukit+Bintang+TRX+Pavilion+Kuala+Lumpur",
+    highlights:["Petaling Street","KLCC Aquarium","Jalan Alor"],
+    sections:[
+      {title:"Breakfast — Free Time",dot:"morning",rule:null,items:[
+        {e:"☕",name:"Oriental Kopi",note:"Local white coffee + roti canai — classic Malaysian breakfast",map:M+"Oriental+Kopi+Kuala+Lumpur"},
+      ]},
+      {title:"Morning Meet & Lunch",dot:"lunch",rule:"meet",ruleText:"Meet 10:30",items:[
+        {e:"🏮",name:"Petaling Street",note:"Chinatown — colourful market stalls, great for a stroll",map:M+"Petaling+Street+Kuala+Lumpur"},
+        {e:"🏛️",name:"Central Market",note:"Arts & craft, batik, heritage building — 15 min walk from Petaling St",map:M+"Central+Market+Kuala+Lumpur"},
+        {e:"🍗",name:"Nasi Ayam Hainan Chee Meng",note:"Hainanese chicken rice — one of KL's best",map:M+"Nasi+Ayam+Hainan+Chee+Meng+Kuala+Lumpur"},
+        {e:"🍛",name:"Village Park Restaurant",note:"Alternative — legendary nasi lemak in Damansara Uptown",map:M+"Village+Park+Restaurant+Damansara+Uptown+Kuala+Lumpur"},
+      ]},
+      {title:"Afternoon",dot:"afternoon",rule:null,items:[
+        {e:"🐠",name:"Aquaria KLCC",note:"Large aquarium inside KLCC mall — kids will love the shark tunnel",map:M+"Aquaria+KLCC+Kuala+Lumpur"},
+        {e:"🌿",name:"JustFarm @ KLCC",note:"Indoor urban farm & aquarium — fun for the little ones",map:M+"JustFarm+Kuala+Lumpur+City+Centre"},
+        {e:"🛍️",name:"Bukit Bintang",note:"Main shopping street — Pavilion KL, Lot 10, street food too",map:M+"Bukit+Bintang+Kuala+Lumpur"},
+      ]},
+      {title:"Dinner",dot:"evening",rule:null,items:[
+        {e:"🌙",name:"Jalan Alor Night Market",note:"Outdoor street food heaven — grills, satay, fresh fruit. Everyone picks what they want",map:M+"Jalan+Alor+Night+Market+Kuala+Lumpur"},
+      ]}
+    ]
+  },
+  {
+    label:"D2", date:"30 Jun · Tue", title:"KL → Ipoh → Penang",
+    cityTag:"Transit", cityClass:"transit",
+    hotel:"Urban Suites, Signature Collection by Stellar ALV",
+    hotelMap:M+"Urban+Suites+Signature+Collection+Stellar+ALV+Penang",
+    highlights:["Ipoh stopover","Lou Wong","Kimberley Market"],
+    sections:[
+      {title:"Depart KL",dot:"travel",rule:"move",ruleText:"Meet 08:00",items:[
+        {e:"🚌",name:"Depart KL by coach or van",note:"~2 hrs to Ipoh for lunch stop, then another ~2.5 hrs to Penang",map:null},
+      ]},
+      {title:"Lunch Stop — Ipoh",dot:"lunch",rule:null,items:[
+        {e:"🍜",name:"Lou Wong Tauge Ayam",note:"Ipoh's most famous bean sprout chicken — silky poached chicken, crunchy bean sprouts",map:M+"Lou+Wong+Tauge+Ayam+Ipoh"},
+        {e:"🍗",name:"Sam Ma Chicken Rice",note:"Right beside Lou Wong — two shops, one legendary combo",map:M+"Sam+Ma+Chicken+Rice+Ipoh"},
+      ]},
+      {title:"Arrive Penang",dot:"afternoon",rule:null,items:[
+        {e:"🏝️",name:"Arrive Penang George Town ~3 PM",note:"Check in, freshen up, rest before evening",map:null},
+        {e:"🏨",name:"Urban Suites, Signature Collection by Stellar ALV",note:"Your hotel for 2 nights in Penang",map:M+"Urban+Suites+Signature+Collection+Stellar+ALV+Penang"},
+      ]},
+      {title:"Dinner",dot:"evening",rule:null,items:[
+        {e:"🌙",name:"Kimberley Street Night Market",note:"Penang's best hawker street — relax, eat around, easy first Penang night",map:M+"Kimberley+Street+Food+Court+George+Town+Penang"},
+      ]}
+    ]
+  },
+  {
+    label:"D3", date:"1 Jul · Wed", title:"Penang George Town",
+    cityTag:"Penang", cityClass:"penang",
+    hotel:"Urban Suites, Signature Collection by Stellar ALV",
+    hotelMap:M+"Urban+Suites+Signature+Collection+Stellar+ALV+Penang",
+    highlights:["Dim sum","Armenian St","Chew Jetty","Tek Sen dinner"],
+    sections:[
+      {title:"Breakfast — Free Time",dot:"morning",rule:null,items:[
+        {e:"🥟",name:"Yong Pin Restaurant",note:"Dim sum — large round tables perfect for 11 pax. Go early ~8 AM",map:M+"Yong+Pin+Restaurant+George+Town+Penang"},
+      ]},
+      {title:"George Town Heritage Walk",dot:"afternoon",rule:"meet",ruleText:"Meet 10:30",items:[
+        {e:"🎨",name:"Armenian Street",note:"Famous for street murals & iron rod sculptures — great photo spots",map:M+"Armenian+Street+George+Town+Penang"},
+        {e:"🚣",name:"Chew Jetty",note:"UNESCO-listed clan jetty — wooden walkway over the sea, very scenic",map:M+"Chew+Jetty+Penang"},
+        {e:"🌿",name:"Cheng Woh Traditional Medicine",note:"100+ year old Chinese medicine shop — fascinating to browse",map:M+"Cheng+Woh+Penang"},
+      ]},
+      {title:"Lunch & Tea Time",dot:"lunch",rule:null,items:[
+        {e:"🍜",name:"Penang Road Famous Laksa",note:"The definitive Penang assam laksa — tangy, spicy, unmissable",map:M+"Penang+Road+Famous+Cendol+George+Town+Penang"},
+        {e:"🍡",name:"Moh Teng Pheow Nyonya Kuih",note:"Traditional Nyonya cakes right next to the laksa stall",map:M+"Moh+Teng+Pheow+Nyonya+Kuih+Penang"},
+        {e:"🍝",name:"Tok Tok Mee Bamboo Noodle",note:"Tea time snack — springy noodles pounded in bamboo, kids love it",map:M+"Tok+Tok+Mee+Bamboo+Noodle+Penang"},
+      ]},
+      {title:"Afternoon",dot:"afternoon",rule:null,items:[
+        {e:"🛍️",name:"Design Village Outlet Mall",note:"Air-conditioned outlet shopping — perfect for grandparents to rest while others shop",map:M+"Design+Village+Outlet+Mall+Penang"},
+      ]},
+      {title:"Dinner",dot:"evening",rule:null,items:[
+        {e:"🍽️",name:"Tek Sen Restaurant",note:"Penang Chinese classics — must book ahead for group of 11",map:M+"Tek+Sen+Restaurant+Penang",warn:"⚑ Call ahead to reserve a table for 11 pax"},
+        {e:"🍽️",name:"Tai Tong Restaurant",note:"Alternative if Tek Sen is full — also book ahead",map:M+"Tai+Tong+Seafood+Restaurant+Penang"},
+      ]}
+    ]
+  },
+  {
+    label:"D4", date:"2 Jul · Thu", title:"Penang → Genting",
+    cityTag:"Transit", cityClass:"transit",
+    hotel:"NaiBnB in Antara Genting",
+    hotelMap:M+"NaiBnB+Antara+Genting+Genting+Highlands",
+    highlights:["Long drive day","~4.5 hrs","Loong Kie dinner"],
+    sections:[
+      {title:"Depart Penang",dot:"travel",rule:"move",ruleText:"Meet 08:00",items:[
+        {e:"🚌",name:"Depart Penang",note:"~4.5–5 hrs to Genting Highlands including rest stop",map:null},
+      ]},
+      {title:"Lunch on the Road",dot:"lunch",rule:null,items:[
+        {e:"🛣️",name:"Highway R&R or Rawang town",note:"Stop midway for lunch",map:M+"Rawang+Selangor"},
+      ]},
+      {title:"Arrive Genting",dot:"afternoon",rule:null,items:[
+        {e:"⛰️",name:"Arrive Genting Highlands ~2 PM",note:"Cool mountain air — check in, rest, explore the area",map:M+"Genting+Highlands+Resort"},
+        {e:"🏨",name:"NaiBnB in Antara Genting",note:"Your stay for 1 night",map:M+"NaiBnB+Antara+Genting+Genting+Highlands"},
+      ]},
+      {title:"Dinner",dot:"evening",rule:null,items:[
+        {e:"🍖",name:"Loong Kie Restaurant — Gohtong Jaya",note:"Famous Cantonese roast pork & crispy pork belly. Easy dinner after a long travel day",map:M+"Loong+Kie+Restaurant+Gohtong+Jaya+Genting+Highlands"},
+      ]}
+    ]
+  },
+  {
+    label:"D5", date:"3 Jul · Fri", title:"Genting → KL",
+    cityTag:"Genting→KL", cityClass:"genting",
+    hotel:"Agile Bukit Bintang by Loop Suites",
+    hotelMap:M+"Agile+Bukit+Bintang+Loop+Suites+Kuala+Lumpur",
+    highlights:["SkyWorld ⭐","Outlets","Check in KL"],
+    sections:[
+      {title:"Morning — SkyWorld Theme Park",dot:"morning",rule:"move",ruleText:"Meet 08:00 at park",items:[
+        {e:"🎢",name:"SkyWorld Theme Park",note:"⭐ Kids' highlight of the whole trip! Roller coasters, rides, shows. Grandparents: rest areas, cafes & gentle rides available",map:M+"SkyWorld+Theme+Park+Genting+Highlands"},
+      ]},
+      {title:"Lunch",dot:"lunch",rule:null,items:[
+        {e:"🍱",name:"Nok Sokmo — Nasi Pilih-Pilih",note:"Cafeteria-style mix rice — everyone picks their own dishes",map:M+"Nok+Sokmo+Genting+Highlands"},
+      ]},
+      {title:"Afternoon — Descend to KL",dot:"afternoon",rule:null,items:[
+        {e:"🛍️",name:"Genting Premium Outlets",note:"Quick browse before heading down the hill",map:M+"Genting+Premium+Outlets+Genting+Highlands"},
+        {e:"🚌",name:"Depart for KL ~3–4 PM",note:"~1 hr drive down to KL, check in at Loop Suites",map:null},
+        {e:"🏨",name:"Agile Bukit Bintang by Loop Suites",note:"Your base for the final 3 nights in KL",map:M+"Agile+Bukit+Bintang+Loop+Suites+Kuala+Lumpur"},
+      ]},
+      {title:"Evening",dot:"evening",rule:null,items:[
+        {e:"🏙️",name:"TRX The Exchange Mall",note:"KL's newest and largest mall — great food court, restaurants & night vibes",map:M+"TRX+The+Exchange+Mall+Kuala+Lumpur"},
+      ]}
+    ]
+  },
+  {
+    label:"D6", date:"4 Jul · Sat", title:"Malacca Day Trip",
+    cityTag:"Malacca", cityClass:"malacca",
+    hotel:"Agile Bukit Bintang by Loop Suites",
+    hotelMap:M+"Agile+Bukit+Bintang+Loop+Suites+Kuala+Lumpur",
+    highlights:["Dutch Square","Jonker Walk","Asam Pedas","100 Tahun"],
+    sections:[
+      {title:"Depart KL",dot:"travel",rule:"move",ruleText:"Meet 08:00",items:[
+        {e:"🚌",name:"Depart KL for Malacca",note:"~2 hrs drive south",map:null},
+      ]},
+      {title:"Old Town Explore",dot:"afternoon",rule:null,items:[
+        {e:"🏛️",name:"Dutch Square (Stadthuys)",note:"Iconic red Dutch colonial buildings — Malacca's most photographed landmark",map:M+"Stadthuys+Dutch+Square+Malacca"},
+        {e:"🚶",name:"Jonker Street",note:"Heritage walk — antiques, souvenirs, local snacks & cafes",map:M+"Jonker+Street+Malacca"},
+        {e:"🛺",name:"Trishaw ride",note:"Colourful flower trishaws — perfect for Grandma & Grandpa to tour old town comfortably",map:M+"Malacca+trishaw+padang+parade"},
+        {e:"🌊",name:"Malacca River Walk",note:"Stroll along the river — murals, bridges, heritage buildings",map:M+"Malacca+River+Walk"},
+      ]},
+      {title:"Lunch",dot:"lunch",rule:null,items:[
+        {e:"🍛",name:"Asam Pedas Selera Kampung",note:"Authentic Malay sour-spicy fish curry — Malacca specialty",map:M+"Asam+Pedas+Selera+Kampung+Malacca"},
+        {e:"🏠",name:"Restoran Rumah Makan 100 Tahun",note:"100-year-old heritage restaurant — the experience is as good as the food",map:M+"Restoran+Rumah+Makan+100+Tahun+Malacca"},
+      ]},
+      {title:"Return to KL",dot:"travel",rule:null,items:[
+        {e:"🚌",name:"Depart Malacca ~3–4 PM",note:"Back in KL by early evening",map:null},
+      ]},
+      {title:"Late Dinner",dot:"evening",rule:null,items:[
+        {e:"🍜",name:"Kin Kin Chilli Pan Mie",note:"Dry chilli noodles — KL signature dish, great late dinner option",map:M+"Restoran+Kin+Kin+Chilli+Pan+Mee+Kuala+Lumpur"},
+      ]}
+    ]
+  },
+  {
+    label:"D7", date:"5 Jul · Sun", title:"KL Final Day",
+    cityTag:"KL", cityClass:"kl",
+    hotel:"Agile Bukit Bintang by Loop Suites",
+    hotelMap:M+"Agile+Bukit+Bintang+Loop+Suites+Kuala+Lumpur",
+    highlights:["BKT brunch","Petrosains","Ikan Bakar farewell"],
+    sections:[
+      {title:"Breakfast — Free Time",dot:"morning",rule:null,items:[
+        {e:"🥩",name:"Mon Chinese Beef Roti",note:"Flaky roti with beef curry gravy — a KL favourite",map:M+"Mon+Chinese+Beef+Roti+Kuala+Lumpur"},
+        {e:"🍵",name:"Jamboo Cafe",note:"Matcha drinks & light bites — good for a slow morning",map:M+"Jamboo+Cafe+Matcha+Kuala+Lumpur"},
+      ]},
+      {title:"Family Brunch",dot:"lunch",rule:"meet",ruleText:"Meet 10:30",items:[
+        {e:"🍲",name:"Pao Xiang Bak Kut Teh",note:"Herbal pork rib soup — sit long, eat slow, enjoy the last morning together",map:M+"Pao+Xiang+Bak+Kut+Teh+Kuala+Lumpur"},
+        {e:"🍲",name:"Ah Hei Bak Kut Teh",note:"Alternative BKT — equally good",map:M+"Ah+Hei+Bak+Kut+Teh+Kuala+Lumpur"},
+      ]},
+      {title:"Afternoon",dot:"afternoon",rule:null,items:[
+        {e:"🔭",name:"Petrosains Discovery Centre",note:"Interactive science museum inside KLCC — great for all 4 kids (and adults!)",map:M+"Petrosains+Discovery+Centre+KLCC+Kuala+Lumpur"},
+        {e:"🛍️",name:"Bukit Bintang",note:"Last chance shopping — Pavilion KL, Lot 10, street stalls",map:M+"Bukit+Bintang+Kuala+Lumpur"},
+      ]},
+      {title:"Farewell Dinner",dot:"evening",rule:null,items:[
+        {e:"🐟",name:"Ikan Bakar Seri Melaka",note:"Grilled seafood — festive, generous portions, perfect send-off dinner for 11 pax",map:M+"Ikan+Bakar+Seri+Melaka+Kuala+Lumpur"},
+      ]}
+    ]
+  },
+  {
+    label:"D8", date:"6 Jul · Mon", title:"Departure",
+    cityTag:"Departure", cityClass:"arrival",
+    hotel:"Check out Loop Suites",
+    hotelMap:M+"Agile+Bukit+Bintang+Loop+Suites+Kuala+Lumpur",
+    highlights:["Pack & check out","Head to KLIA","Safe travels!"],
+    sections:[
+      {title:"Morning",dot:"travel",rule:null,items:[
+        {e:"🧳",name:"Pack & check out",note:"Agile Bukit Bintang by Loop Suites",map:null},
+        {e:"🚌",name:"Head to KLIA",note:"Allow at least 2 hours before flight for the family",map:M+"Kuala+Lumpur+International+Airport+KLIA"},
+        {e:"✈️",name:"Fly home",note:"Safe travels, keluarga! 🌴",map:null},
+      ]}
+    ]
+  }
+];
+
+// ── Render tabs ──────────────────────────────────────────────
+function renderTabs(activeIdx) {
+  const wrap = document.getElementById('tabs');
+  const items = [{ label: 'All Days', short: 'All' }, ...days.map(d => ({ label: d.label + ' · ' + d.date.split(' · ')[0], short: d.label }))];
+  wrap.innerHTML = items.map((t, i) =>
+    `<div class="tab${i === activeIdx ? ' active' : ''}" onclick="${i === 0 ? 'showOverview()' : 'showDay(' + (i-1) + ')'}">${t.label}</div>`
+  ).join('');
+}
+
+// ── Map link ─────────────────────────────────────────────────
+function mapLink(url) {
+  if (!url) return '';
+  return `<a href="${url}" target="_blank" rel="noopener" class="map-link">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Open in Maps
+  </a>`;
+}
+
+// ── Render overview ──────────────────────────────────────────
+function renderOverview() {
+  const el = document.getElementById('overview');
+  el.innerHTML = days.map((d, i) => `
+    <div class="day-card" onclick="showDay(${i})">
+      <div class="dc-top">
+        <div class="dc-left">
+          <div class="dc-num">${d.label}</div>
+          <div class="dc-date">${d.date}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+          <span class="cpill cpill-${d.cityClass}">${d.cityTag}</span>
+          <span class="dc-arrow">›</span>
+        </div>
+      </div>
+      <div class="dc-title">${d.title}</div>
+      <div class="dc-hotel">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        ${d.hotel}
+      </div>
+      <div class="dc-tags">${d.highlights.map(h => `<span class="dc-tag">${h}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+
+// ── Render detail ────────────────────────────────────────────
+function renderDetail(i) {
+  const d = days[i];
+  let html = `
+    <div class="d-hero">
+      <div class="d-hero-row">
+        <div>
+          <div style="font-size:11px;color:#9a9690;margin-bottom:2px">${d.date}</div>
+          <div class="d-hero-title">${d.title}</div>
+        </div>
+        <span class="cpill cpill-${d.cityClass}">${d.cityTag}</span>
+      </div>
+      <div class="d-hotel-row">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <a href="${d.hotelMap}" target="_blank" rel="noopener" class="hotel-link">${d.hotel}</a>
+      </div>
+    </div>
+  `;
+
+  d.sections.forEach(s => {
+    html += `<div class="section">
+      <div class="s-head">
+        <div class="s-dot dot-${s.dot}"></div>
+        <div class="s-title">${s.title}</div>
+        ${s.rule ? `<span class="s-rule rule-${s.rule}">${s.ruleText}</span>` : ''}
+      </div>
+      <div class="items">
+        ${s.items.map(item => `
+          <div class="item">
+            <div class="item-emoji">${item.e}</div>
+            <div class="item-body">
+              <div class="item-name">${item.name}</div>
+              ${item.note ? `<div class="item-note">${item.note}</div>` : ''}
+              ${item.warn ? `<div class="warn">${item.warn}</div>` : ''}
+              ${mapLink(item.map)}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+  });
+
+  document.getElementById('detail-content').innerHTML = html;
+}
+
+// ── Navigation ───────────────────────────────────────────────
+function showOverview() {
+  document.getElementById('overview').style.display = 'grid';
+  document.getElementById('detail').style.display = 'none';
+  document.getElementById('footer').style.display = 'block';
+  renderTabs(0);
+  window.scrollTo(0, 0);
+}
+
+function showDay(i) {
+  renderDetail(i);
+  document.getElementById('overview').style.display = 'none';
+  document.getElementById('detail').style.display = 'block';
+  document.getElementById('footer').style.display = 'none';
+  renderTabs(i + 1);
+  window.scrollTo(0, 0);
+}
+
+// ── Init ─────────────────────────────────────────────────────
+renderTabs(0);
+renderOverview();
+</script>
+</body>
+</html>
